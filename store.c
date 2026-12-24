@@ -81,7 +81,8 @@ void save_store(const Store *store)
                 p->quantity, p->supplier.name, p->supplier.country,
                 p->supplier.phone);
     }
-    fclose(file);
+    if (fclose(file) != 0)
+        printf("Error: could not finish saving the data.\\n");
 }
 
 /* Release the item array and reset the store fields. */
