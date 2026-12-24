@@ -4,6 +4,7 @@
 #include <string.h>
 #include "input.h"
 
+/* Read one line and reject input that does not fit in the buffer. */
 void read_line(const char *prompt, char *out, int size)
 {
     int c;
@@ -26,6 +27,7 @@ void read_line(const char *prompt, char *out, int size)
     }
 }
 
+/* Read an integer and keep asking until it is inside the allowed range. */
 int read_int(const char *prompt, int min, int max)
 {
     char line[50];
@@ -41,6 +43,7 @@ int read_int(const char *prompt, int min, int max)
     }
 }
 
+/* Read a decimal number and check both its format and range. */
 double read_double(const char *prompt, double min, double max)
 {
     char line[50];
@@ -56,6 +59,7 @@ double read_double(const char *prompt, double min, double max)
     }
 }
 
+/* Read text that is not empty and does not contain the file separator. */
 void read_text(const char *prompt, char *out, int size)
 {
     while (1) {
@@ -66,6 +70,7 @@ void read_text(const char *prompt, char *out, int size)
     }
 }
 
+/* Check that the phone number contains digits, with an optional leading '+'. */
 void read_phone(const char *prompt, char *out, int size)
 {
     int start, digits;

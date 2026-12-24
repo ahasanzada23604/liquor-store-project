@@ -12,12 +12,14 @@ static const char *field_names[] = {
     "Quantity", "Supplier name", "Supplier country", "Supplier phone"
 };
 
+/* Add an item to the array, growing it when there is no free space. */
 static void append(Store *store, Liquor item)
 {
     Liquor *bigger;
 
     if (store->count == store->capacity) {
         store->capacity = store->capacity * 2 + 4;
+        /* Use a temporary pointer so the old array is not lost on failure. */
         bigger = realloc(store->items, store->capacity * sizeof(Liquor));
         if (bigger == NULL) {
             printf("Out of memory.\n");
@@ -30,6 +32,7 @@ static void append(Store *store, Liquor item)
     store->count++;
 }
 
+/* Read saved liquor records from the data file into memory. */
 void load_store(Store *store)
 {
     FILE *file = fopen(DATA_FILE, "r");
@@ -60,6 +63,7 @@ void load_store(Store *store)
     fclose(file);
 }
 
+/* Write all current records back to the data file. */
 void save_store(const Store *store)
 {
     FILE *file = fopen(DATA_FILE, "w");
@@ -80,6 +84,7 @@ void save_store(const Store *store)
     fclose(file);
 }
 
+/* Release the item array and reset the store fields. */
 void free_store(Store *store)
 {
     free(store->items);
@@ -102,6 +107,7 @@ Field ask_field(void)
     return (Field)read_int("Choose attribute: ", 1, FIELD_COUNT);
 }
 
+/* Read the value for the selected field from the user. */
 static void read_field(Liquor *item, Field field)
 {
     switch (field) {
@@ -127,6 +133,7 @@ static void read_field(Liquor *item, Field field)
     }
 }
 
+/* Compare two strings without treating letter case as different. */
 static int compare_text(const char *a, const char *b)
 {
     while (*a != '\0' && tolower((unsigned char)*a) == tolower((unsigned char)*b)) {
@@ -136,6 +143,7 @@ static int compare_text(const char *a, const char *b)
     return tolower((unsigned char)*a) - tolower((unsigned char)*b);
 }
 
+/* Return whether the first number is smaller, equal, or greater. */
 static int compare_number(double a, double b)
 {
     if (a > b)
@@ -145,6 +153,7 @@ static int compare_number(double a, double b)
     return 0;
 }
 
+/* Compare two liquor records using the selected field. */
 static int compare(const Liquor *a, const Liquor *b, Field field)
 {
     switch (field) {
@@ -171,6 +180,7 @@ static void print_item(const Liquor *p)
            p->supplier.name, p->supplier.country, p->supplier.phone);
 }
 
+/* Find an item by ID and return its array position, or -1. */
 static int find_by_id(const Store *store, int id)
 {
     int i;
@@ -182,6 +192,7 @@ static int find_by_id(const Store *store, int id)
     return -1;
 }
 
+/* Collect a new record, add it to the array, and save the file. */
 void add_item(Store *store)
 {
     Liquor item;
@@ -200,6 +211,7 @@ void add_item(Store *store)
     printf("Added with ID %d.\n", item.id);
 }
 
+/* Print every item currently stored. */
 void list_items(const Store *store)
 {
     int i;
@@ -209,6 +221,7 @@ void list_items(const Store *store)
     printf("Total items: %d\n", store->count);
 }
 
+/* Ask for search conditions and print records that match them. */
 void search_items(const Store *store, int conditions)
 {
     Liquor wanted[FIELD_COUNT];
@@ -242,6 +255,7 @@ void search_items(const Store *store, int conditions)
     printf("Found: %d\n", found);
 }
 
+/* Find an item by ID and change one of its fields. */
 void edit_item(Store *store, int id)
 {
     int position = find_by_id(store, id);
@@ -262,6 +276,7 @@ void edit_item(Store *store, int id)
     printf("Updated.\n");
 }
 
+/* Remove the selected item and shift later records one place left. */
 void delete_item(Store *store, int id)
 {
     int i = find_by_id(store, id);
@@ -274,6 +289,7 @@ void delete_item(Store *store, int id)
     if (read_int("Delete it? 1. Yes  0. No: ", 0, 1) == 0)
         return;
 
+    /* Fill the removed item's position with each following record. */
     for (; i < store->count - 1; i++)
         store->items[i] = store->items[i + 1];
     store->count--;
@@ -281,6 +297,7 @@ void delete_item(Store *store, int id)
     printf("Deleted.\n");
 }
 
+/* Sort records by the selected field using bubble sort. */
 void sort_items(Store *store, Field field)
 {
     Liquor temp;
@@ -288,6 +305,7 @@ void sort_items(Store *store, Field field)
 
     for (i = 0; i < store->count - 1; i++) {
         for (j = 0; j < store->count - 1 - i; j++) {
+            /* Swap neighboring records when they are in the wrong order. */
             if (compare(&store->items[j], &store->items[j + 1], field) > 0) {
                 temp = store->items[j];
                 store->items[j] = store->items[j + 1];

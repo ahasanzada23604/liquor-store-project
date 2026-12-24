@@ -4,6 +4,7 @@
 #include "input.h"
 #include "store.h"
 
+/* Show the menu and run the selected store operation. */
 static void run_menu(Store *store)
 {
     int choice;
@@ -27,6 +28,7 @@ static void run_menu(Store *store)
     } while (choice != 0);
 }
 
+/* Show the available command-line options. */
 static void print_usage(const char *program)
 {
     printf("Usage:\n");
@@ -38,6 +40,7 @@ static void print_usage(const char *program)
     print_fields();
 }
 
+/* Convert text to a positive number within the given limit. */
 static int parse_number(const char *text, int max)
 {
     char *end;
@@ -48,6 +51,7 @@ static int parse_number(const char *text, int max)
     return (int)value;
 }
 
+/* Handle commands entered as command-line arguments. */
 static void run_command(Store *store, int argc, char *argv[])
 {
     int number;
@@ -67,6 +71,7 @@ static void run_command(Store *store, int argc, char *argv[])
     }
 }
 
+/* Load the data, run the requested action, and release memory. */
 int main(int argc, char *argv[])
 {
     Store store;

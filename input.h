@@ -1,3 +1,4 @@
+/* Functions used to read and validate user input. */
 #ifndef INPUT_H
 #define INPUT_H
 

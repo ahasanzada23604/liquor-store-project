@@ -1,39 +1,70 @@
-Liquor Store
+# Liquor Store Management System
 
-This is the command line of my project 
+A simple command-line application written in C for managing a small liquor store inventory.
 
+## Build and run
 
+Compile the project with GCC:
 
-    gcc -Wall -Wextra -std=c99 main.c store.c input.c -o store
-    ./store
+```bash
+gcc -Wall -Wextra -std=c99 main.c store.c input.c -o store
+```
 
+Start the interactive menu:
 
+```bash
+./store
+```
 
-Features
+## Features
 
-Add, list, edit (by ID), delete (by ID)
- Search by any one attribute
- Filter by up to 10 conditions at once (equal / greater / less for numbers)
- Sort by any attribute (the new order is saved)
- Item count and input checking
-  Data is saved to `liquors.txt`
+- Add new items to the inventory.
+- List all stored items.
+- Edit or delete an item using its ID.
+- Search items by an attribute.
+- Filter items using multiple conditions.
+- Sort items by an attribute.
+- Display the number of stored items.
+- Check user input before processing it.
+- Save inventory data in `liquors.txt`.
 
-Command-line arguments
+## Command-line examples
 
-    ./store list
-    ./store count
-    ./store delete 3
-    ./store sort 4      (4 = price; run ./store help to see all numbers)
+The program also supports direct commands:
 
-Item attributes
+```bash
+./store list
+./store count
+./store delete 3
+./store sort 4
+./store help
+```
 
-ID, name, type (enum), price, alcohol %, volume, quantity,
-and supplier (nested struct: name, country, phone).
+For sorting, the number selects the attribute. In the example above, `4` represents price.
 
-Files
+## Stored item information
 
-main.c - menu and command-line arguments
+Each inventory item contains:
 
-store.h, store.c - data types, operations, file I/O
+- ID
+- Name
+- Type
+- Price
+- Alcohol percentage
+- Volume
+- Quantity
+- Supplier information (name, country, and phone number)
 
-input.h, input.c - input validation
+## Project files
+
+| File | Purpose |
+| --- | --- |
+| `main.c` | Starts the program, displays the menu, and handles command-line arguments. |
+| `store.c` | Contains inventory operations and file handling. |
+| `store.h` | Defines the main data structures and store functions. |
+| `input.c` | Reads and validates user input. |
+| `input.h` | Declares the input functions. |
+
+## Data storage
+
+Inventory data is stored in `liquors.txt`. The file is used to keep the saved items between program runs.
