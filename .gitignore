@@ -1,0 +1,5 @@
+# Local build output
+/store
+
+# Local inventory data created when the program runs
+/liquors.txt
