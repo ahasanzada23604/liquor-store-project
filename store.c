@@ -306,7 +306,7 @@ void sort_items(Store *store, Field field)
     for (i = 0; i < store->count - 1; i++) {
         for (j = 0; j < store->count - 1 - i; j++) {
             /* Swap neighboring records when they are in the wrong order. */
-            if (compare(&store->items[j], &store->items[j + 1], field) > 0)
+            if (compare(&store->items[j], &store->items[j + 1], field) > 0) {
                 temp = store->items[j];
                 store->items[j] = store->items[j + 1];
                 store->items[j + 1] = temp;
