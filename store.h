@@ -1,3 +1,4 @@
+/* Data types, constants, and function declarations for the store. */
 #ifndef STORE_H
 #define STORE_H
 
@@ -5,19 +6,23 @@
 #define FIELD_COUNT 10
 #define DATA_FILE "liquors.txt"
 
+/* Available liquor categories. */
 typedef enum { WHISKEY = 1, VODKA, WINE, BEER, RUM, GIN } LiquorType;
 
+/* Identifies which attribute is being read, searched, or sorted. */
 typedef enum {
     F_ID = 1, F_NAME, F_TYPE, F_PRICE, F_ALCOHOL, F_VOLUME,
     F_QUANTITY, F_SUP_NAME, F_SUP_COUNTRY, F_SUP_PHONE
 } Field;
 
+/* Supplier details saved with each liquor record. */
 typedef struct {
     char name[TEXT_SIZE];
     char country[TEXT_SIZE];
     char phone[TEXT_SIZE];
 } Supplier;
 
+/* All information stored for one liquor product. */
 typedef struct {
     int id;
     char name[TEXT_SIZE];
@@ -29,6 +34,7 @@ typedef struct {
     Supplier supplier;
 } Liquor;
 
+/* Dynamic array of liquor records and its current size/capacity. */
 typedef struct {
     Liquor *items;
     int count;
