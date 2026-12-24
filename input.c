@@ -21,8 +21,13 @@ void read_line(const char *prompt, char *out, int size)
             return;
         }
 
-        while ((c = getchar()) != '\n' && c != EOF)
-            ;
+        c = getchar();
+        if (c == EOF) {
+            out[strcspn(out, "\r\n")] = '\0';
+            return;
+        }
+        while (c != '\n' && c != EOF)
+            c = getchar();
         printf("Too long, try again.\n");
     }
 }
