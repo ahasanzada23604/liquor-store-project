@@ -56,7 +56,9 @@ static void run_command(Store *store, int argc, char *argv[])
 {
     int number;
 
-    if (argc == 2 && strcmp(argv[1], "list") == 0) {
+    if (argc == 2 && (strcmp(argv[1], "help") == 0 || strcmp(argv[1], "--help") == 0)) {
+        print_usage(argv[0]);
+    } else if (argc == 2 && strcmp(argv[1], "list") == 0) {
         list_items(store);
     } else if (argc == 2 && strcmp(argv[1], "count") == 0) {
         printf("Total items: %d\n", store->count);
